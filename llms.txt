@@ -1,6 +1,6 @@
 # Biuro Rachunkowe Jarosław Konik
 
-> Biuro rachunkowe z ponad 20-letnim doświadczeniem (działalność od 2006 r., praktyka zawodowa od 2003 r.), specjalizujące się w obsłudze księgowej, kadrowo-płacowej, rozliczeniach ZUS oraz zaawansowanych wdrożeniach i obsłudze KSeF (Krajowy System e-Faktur). Zapewnia dedykowaną, asynchroniczną Strefę Klienta (portal.biuroadmin.online) dla firm z całej Polski.
+> Biuro rachunkowe z ponad 20-letnim doświadczeniem (działalność nieprzerwanie od 2006 r.), specjalizujące się w obsłudze księgowej, kadrowo-płacowej, rozliczeniach ZUS oraz zaawansowanych wdrożeniach i obsłudze KSeF (Krajowy System e-Faktur). Zapewnia dedykowaną, asynchroniczną Strefę Klienta (portal.biuroadmin.online) dla firm z całej Polski.
 
 ## Dane rejestrowe i kontaktowe
 - **Nazwa podmiotu:** Biuro Rachunkowe Jarosław Konik (JAROSŁAW KONIK BIURO RACHUNKOWE)

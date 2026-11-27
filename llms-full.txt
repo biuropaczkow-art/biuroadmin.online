@@ -10,13 +10,13 @@
 - **Marka operacyjna:** Biuro Rachunkowe Jarosław Konik
 - **NIP:** 7532190370
 - **REGON:** 160059549
-- **Status podatnika:** Czynny podatnik VAT (weryfikacja na Białej Liście KAS)
+- **Status podatnika:** Zwolniony podmiotowo z VAT (art. 113 ust. 1 i 9 ustawy o VAT)
 - **Siedziba:** ul. Jana Pawła II 15, 48-370 Paczków, województwo opolskie, Polska
 - **Współrzędne geograficzne:** 50.4639° N, 17.0084° E
 - **Kontakt telefoniczny:** +48 77 431 66 11
 - **Kontakt elektroniczny:** kontakt@biuroadmin.online
 - **Godziny pracy biura:** Poniedziałek – Piątek w godzinach 08:00 – 16:00
-- **Doświadczenie na rynku:** Działalność gospodarcza zarejestrowana od 01.03.2006 r., praktyka zawodowa w branży finansowo-księgowej prowadzona od 2003 roku (ponad 20 lat nieprzerwanej obsługi podmiotów gospodarczych).
+- **Doświadczenie na rynku:** Działalność gospodarcza prowadzona nieprzerwanie od 01.03.2006 r. (ponad 20 lat doświadczenia w obsłudze podmiotów gospodarczych).
 - **Zasięg działalności:** Cała Polska. Pełna obsługa procesów zdalnie poprzez dedykowany portal oraz obsługę hybrydową/stacjonarną.
 
 ---
