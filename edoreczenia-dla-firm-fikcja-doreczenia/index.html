@@ -88,6 +88,7 @@
   .alert{background:#fdf2f2;border:1px solid #f8b4b4;border-radius:8px;padding:18px;margin:32px 0;font:15px/1.6 -apple-system,sans-serif;color:#9b1c1c}
   .alert b{color:#771d1d}
   .portal-card{background:#edf7f5;border:1px solid #b8e2dc;padding:24px;border-radius:10px;margin:36px 0;}
+  .src{font-size:14px;color:var(--muted)}
   .btn{display:inline-block;background:#1d6a5f;color:#fff;padding:12px 20px;border-radius:6px;font-family:-apple-system,sans-serif;font-size:15px;font-weight:600;text-decoration:none}
   .btn:hover{background:#17564d;color:#fff;text-decoration:none}
   footer{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font:14px/1.6 -apple-system,sans-serif;color:var(--muted)}
@@ -106,7 +107,7 @@
   <h2>1. Czym jest ADE i Baza Adresów Elektronicznych (BAE)?</h2>
   <p>Adres do Doręczeń Elektronicznych (ADE) nie jest zwykłym adresem e-mail ani kontem na platformie ePUAP. To rejestrowana usługa zaufania zdefiniowana w rozporządzeniu eIDAS oraz ustawie UDE, gwarantująca niezaprzeczalność nadania i odbioru przesyłki z dokładnością do ułamka sekundy.</p>
 
-  <p>Każda spółka wpisana do rejestru KRS oraz każdy przedsiębiorca w CEIDG podlega obowiązkowi posiadania adresu ADE wpisanego do publicznej <b>Bazy Adresów Elektronicznych (BAE)</b>. Komunikacja odbywa się za pośrednictwem Publicznej Usługi Rejestrowanego Doręczenia Elektronicznego (<b>PURDE</b>), świadczonej przez operatora wyznaczonego (Pocztę Polską), bądź komercyjnych kwalifikowanych usługodawców (<b>PUH</b>).</p>
+  <p>Każda spółka wpisana do rejestru KRS oraz każdy przedsiębiorca w CEIDG podlega obowiązkowi posiadania adresu ADE wpisanego do publicznej <b>Bazy Adresów Elektronicznych (BAE)</b>. Komunikacja odbywa się za pośrednictwem Publicznej Usługi Rejestrowanego Doręczenia Elektronicznego (<b>PURDE</b>), świadczonej przez operatora wyznaczonego (Pocztę Polską), bądź komercyjnych kwalifikowanych dostawców (<b>KURDE</b>).</p>
 
   <p>Od momentu wpisu Twojego adresu ADE do bazy BAE organy administracji publicznej <b>mają prawny zakaz</b> wysyłania do Twojej firmy tradycyjnych listów papierowych, o ile przepisy szczególne nie stanowią inaczej. Każde pismo — od zawiadomienia o wszczęciu kontroli skarbowej, przez wezwanie ZUS, aż po decyzję wymiarową — trafia wyłącznie do skrzynki elektronicznej.</p>
 
@@ -133,21 +134,21 @@
         <td>Jeśli odbiorca pobierze dokument, w tym ułamku sekundy powstaje UPD i rusza termin na odwołanie.</td>
       </tr>
       <tr>
-        <td><b>Dzień 14 (Koniec)</b></td>
-        <td>Brak pobrania dokumentu przez adresata w ciągu 14 dni od wystawienia pierwszego zawiadomienia.</td>
-        <td><b>FIKCJA DORĘCZENIA (art. 42 ust. 3 UDE).</b> Pismo uznaje się za prawnie doręczone z upływem 14. dnia. Operator wystawia dowód doręczenia.</td>
+        <td><b>Po upływie 14 dni (Dzień 15)</b></td>
+        <td>Brak pobrania dokumentu przez adresata w ciągu 14 dni od wpłynięcia korespondencji na ADE.</td>
+        <td><b>FIKCJA DORĘCZENIA (art. 42 ust. 2 UDE w zw. z art. 41 ust. 1 pkt 3 UDE).</b> Pismo uznaje się za prawnie doręczone w dniu następującym po upływie 14 dni od dnia wpłynięcia korespondencji na ADE (formalnie w 15. dniu). Operator wystawia dowód doręczenia.</td>
       </tr>
     </tbody>
   </table>
 
   <div class="alert">
-    <b>Ryzyko prawne fikcji doręczenia:</b> Z upływem 14. dnia od pierwszego awizowania pismo uznaje się za skutecznie doręczone z mocy samego prawa! Następnego dnia rano zaczyna biec bezwzględny termin:
+    <b>Ryzyko prawne fikcji doręczenia:</b> W dniu następującym po upływie 14 dni od dnia wpłynięcia korespondencji na ADE (formalnie w 15. dniu) pismo uznaje się za skutecznie doręczone z mocy samego prawa! Od tego momentu zaczyna biec bezwzględny termin:
     <ul style="margin:8px 0 0;padding-left:20px;">
       <li><b>14 dni</b> na wniesienie odwołania od decyzji Naczelnika Urzędu Skarbowego do Dyrektora Izby Administracji Skarbowej,</li>
       <li><b>7 dni</b> na wniesienie zażalenia na postanowienie o zabezpieczeniu majątkowym,</li>
       <li><b>7 dni</b> na uzupełnienie braków formalnych pod rygorem pozostawienia wniosku bez rozpatrzenia.</li>
     </ul>
-    Po upływie tych terminów decyzja urzędowa staje się ostateczna. Urząd Skarbowy może natychmiast zablokować firmowe rachunki bankowe (art. 119 Ordynacji podatkowej) lub wszcząć egzekucję komorniczą, a przedsiębiorca traci możliwość merytorycznej obrony.
+    Po upływie tych terminów decyzja urzędowa staje się ostateczna. Urząd Skarbowy może dokonać zajęcia egzekucyjnego firmowych rachunków bankowych lub wszcząć egzekucję, a w przypadkach przewidzianych ustawą Szef KAS może zastosować blokadę rachunku STIR (art. 119zv–119zw Ordynacji podatkowej), przy czym przedsiębiorca traci możliwość merytorycznej obrony.
   </div>
 
   <h2>3. Dlaczego bezwzględnie obowiązuje ZAKAZ automatycznego UPD?</h2>
@@ -192,6 +193,8 @@
     <li><b>Inżynierskie podejście do procesów:</b> Własna, stabilna Strefa Klienta (<a href="https://portal.biuroadmin.online/">portal.biuroadmin.online</a>) eliminuje ryzyko zagubienia dokumentacji i daje pełny wgląd w stan rozliczeń firmy 24/7.</li>
     <li><b>Kompleksowa obsługa:</b> Od ksiąg handlowych i KPiR, przez kadry i ZUS, aż po wdrożenia KSeF FA(3) i e-Doręczeń.</li>
   </ul>
+
+  <p><em class="src">Źródła: <a href="https://www.gov.pl/web/e-doreczenia" target="_blank" rel="noopener">Serwis rządowy e-Doręczenia (gov.pl)</a>, <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20200002320" target="_blank" rel="noopener">Ustawa o doręczeniach elektronicznych (ISAP)</a>, <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971370926" target="_blank" rel="noopener">Ordynacja podatkowa (ISAP)</a>.</em></p>
 
   <div class="portal-card">
     <h3 style="margin:0 0 10px;font-size:20px;color:#1d6a5f;font-family:-apple-system,sans-serif;">Zabezpiecz korespondencję urzędową swojej firmy</h3>
