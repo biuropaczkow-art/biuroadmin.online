@@ -57,7 +57,9 @@
     document.getElementById('cc-accept').onclick = function () { setChoice('granted'); b.remove(); loadGA(); };
     document.getElementById('cc-reject').onclick = function () {
       var had = getChoice() === 'granted';
-      setChoice('denied'); b.remove(); clearGACookies();
+      setChoice('denied'); b.remove();
+      if (loaded && window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+      clearGACookies();
       if (had && loaded) location.reload();
     };
   }
@@ -67,7 +69,8 @@
   function init() {
     var c = getChoice();
     if (c === 'granted') loadGA();
-    else if (c !== 'denied') showBanner();
+    else if (c === 'denied') clearGACookies();
+    else showBanner();
     document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
       el.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
     });
