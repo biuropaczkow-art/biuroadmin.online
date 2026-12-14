@@ -99,6 +99,9 @@
   .related li:first-child{border-top:0}
   .related li a{display:block;padding:10px 0;font-weight:600}
   .related .all{font-size:14px;font-weight:600}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:24px 0;max-width:100%}
+  .table-scroll table{margin:0}
+  @media (max-width:600px){.table-scroll table{font-size:14px}.table-scroll th,.table-scroll td{padding:6px 8px}}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -122,6 +125,7 @@
   <h2>2. Mechanizm fikcji doręczenia: art. 42 UDE i zegar 14 dni</h2>
   <p>Największym zagrożeniem dla zarządów spółek i przedsiębiorców jest mechanizm tzw. <b>fikcji doręczenia</b> uregulowany w art. 42 Ustawy o doręczeniach elektronicznych. Wielu przedsiębiorców błędnie zakłada, że dopóki nie zalogują się do skrzynki i nie otworzą dokumentu, pismo nie wywołuje skutków prawnych. To kardynalny błąd.</p>
 
+  <div class="table-scroll" role="region" aria-label="Tabela – przewiń w poziomie" tabindex="0">
   <table>
     <thead>
       <tr>
@@ -148,6 +152,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <div class="alert">
     <b>Ryzyko prawne fikcji doręczenia:</b> W dniu następującym po upływie 14 dni od dnia wpłynięcia korespondencji na ADE (formalnie w 15. dniu) pismo uznaje się za skutecznie doręczone z mocy samego prawa! Od tego momentu zaczyna biec bezwzględny termin:

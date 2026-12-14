@@ -98,6 +98,9 @@
   .related li:first-child{border-top:0}
   .related li a{display:block;padding:10px 0;font-weight:600}
   .related .all{font-size:14px;font-weight:600}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:24px 0;max-width:100%}
+  .table-scroll table{margin:0}
+  @media (max-width:600px){.table-scroll table{font-size:14px}.table-scroll th,.table-scroll td{padding:6px 8px}}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -114,6 +117,7 @@
   <h2>1. Klient z Polski czy zagranicy: kto trafia do KSeF, a kto poza system?</h2>
   <p>Kluczową kwestią przy wystawianiu faktury w 2026 roku jest status prawny i rezydencja podatkowa Twojego klienta. Reguły gry różnią się diametralnie w zależności od tego, czy kontrakt realizujesz dla polskiego software house'u, korporacji z Niemiec czy startupu z Doliny Krzemowej.</p>
 
+  <div class="table-scroll" role="region" aria-label="Tabela – przewiń w poziomie" tabindex="0">
   <table>
     <thead>
       <tr>
@@ -144,6 +148,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <p>Dla kontrahentów zagranicznych struktura FA(3) przewiduje specjalne oznaczenia w węźle nabywcy: kod kraju (dwuliterowy prefiks ISO), pole identyfikatora podatkowego oraz brak wymogu podawania polskiego numeru NIP. Należy pamiętać, że zagraniczny klient nie ma loginu do polskiego KSeF — dlatego zgodnie z przepisami przedsiębiorca ma obowiązek udostępnić mu fakturę w sposób z nim uzgodniony (np. w postaci wygenerowanego pliku PDF), opatrzoną specjalnym <b>kodem weryfikacyjnym QR</b> wygenerowanym na podstawie danych z KSeF.</p>
 
