@@ -32,6 +32,42 @@
           }
         },
         "required": ["formOpodatkowania", "liczbaDokumentow"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["szacunekNettoPLN", "waluta", "komunikat", "kontakt", "strefaKlienta"],
+        "properties": {
+          "szacunekNettoPLN": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Szacunkowy miesięczny koszt obsługi księgowej i kadrowo-płacowej netto w PLN."
+          },
+          "waluta": {
+            "type": "string",
+            "const": "PLN",
+            "description": "Kod waluty wyceny (ISO 4217)."
+          },
+          "komunikat": {
+            "type": "string",
+            "description": "Informacja o szacunkowym charakterze wyceny."
+          },
+          "kontakt": {
+            "type": "string",
+            "format": "email",
+            "description": "Oficjalny adres e-mail do uzyskania wiążącej wyceny."
+          },
+          "strefaKlienta": {
+            "type": "string",
+            "format": "uri",
+            "description": "Adres URL Strefy Klienta."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -40,6 +76,49 @@
       "parameters": {
         "type": "object",
         "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["podmiot", "nip", "regon", "adres", "telefon", "email", "godzinyPracy"],
+        "properties": {
+          "podmiot": {
+            "type": "string",
+            "description": "Oficjalna nazwa podmiotu gospodarczego."
+          },
+          "nip": {
+            "type": "string",
+            "pattern": "^[0-9]{10}$",
+            "description": "Numer Identyfikacji Podatkowej (10 cyfr)."
+          },
+          "regon": {
+            "type": "string",
+            "pattern": "^[0-9]{9}([0-9]{5})?$",
+            "description": "Numer w rejestrze REGON (9 lub 14 cyfr)."
+          },
+          "adres": {
+            "type": "string",
+            "description": "Adres siedziby biura rachunkowego."
+          },
+          "telefon": {
+            "type": "string",
+            "description": "Oficjalny numer telefonu kontaktowego."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Oficjalny adres e-mail biura."
+          },
+          "godzinyPracy": {
+            "type": "string",
+            "description": "Godziny pracy biura rachunkowego."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -48,6 +127,31 @@
       "parameters": {
         "type": "object",
         "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["portalUrl", "funkcje"],
+        "properties": {
+          "portalUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Adres URL Strefy Klienta."
+          },
+          "funkcje": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Lista kluczowych funkcji integracji KSeF FA(3) i Strefy Klienta."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     }
   ]

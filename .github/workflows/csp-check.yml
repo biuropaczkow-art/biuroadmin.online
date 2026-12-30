@@ -99,3 +99,183 @@ jobs:
                   print("ERROR:", e, file=sys.stderr)
               sys.exit(1)
           PY
+      - name: Validate WebMCP, JSON-LD, sitemap.xml and llms.txt
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import json
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = Path(".")
+          errors = []
+
+          # 1. Walidacja webmcp.json
+          webmcp_path = root / "webmcp.json"
+          tool_count = 0
+          if not webmcp_path.is_file():
+              errors.append("webmcp.json: missing file")
+          else:
+              try:
+                  wm = json.loads(webmcp_path.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as exc:
+                  errors.append(f"webmcp.json: invalid JSON: {exc}")
+                  wm = None
+              if not isinstance(wm, dict):
+                  if wm is not None:
+                      errors.append("webmcp.json: root must be a JSON object")
+              else:
+                  schema_val = wm.get("$schema")
+                  if not isinstance(schema_val, str) or not schema_val.strip():
+                      errors.append("webmcp.json: missing or invalid '$schema'")
+                  tools = wm.get("tools")
+                  if not isinstance(tools, list) or len(tools) == 0:
+                      errors.append("webmcp.json: 'tools' must be a non-empty array")
+                  else:
+                      seen_names = set()
+                      for idx, tool in enumerate(tools):
+                          tool_count += 1
+                          if not isinstance(tool, dict):
+                              errors.append(f"webmcp.json: tools[{idx}] must be an object")
+                              continue
+                          name = tool.get("name")
+                          if not isinstance(name, str) or not name.strip():
+                              errors.append(f"webmcp.json: tools[{idx}].name must be a non-empty string")
+                              label = f"tools[{idx}]"
+                          else:
+                              label = f"tools[{idx}]({name})"
+                              if name in seen_names:
+                                  errors.append(f"webmcp.json: duplicate tool name '{name}'")
+                              seen_names.add(name)
+                          desc = tool.get("description")
+                          if not isinstance(desc, str) or not desc.strip():
+                              errors.append(f"webmcp.json: {label}.description must be a non-empty string")
+                          params = tool.get("parameters")
+                          if not isinstance(params, dict) or params.get("type") != "object" or not isinstance(params.get("properties"), dict):
+                              errors.append(f"webmcp.json: {label}.parameters must be an object schema with 'type': 'object' and 'properties'")
+                          out_schema = tool.get("outputSchema")
+                          if not isinstance(out_schema, dict) or not isinstance(out_schema.get("type"), str) or not out_schema.get("type").strip() or not isinstance(out_schema.get("properties"), dict):
+                              errors.append(f"webmcp.json: {label}.outputSchema must be a valid object schema with 'type' and 'properties'")
+                          ann = tool.get("annotations")
+                          if not isinstance(ann, dict):
+                              errors.append(f"webmcp.json: {label}.annotations must be an object")
+                          else:
+                              for key in ("readOnlyHint", "idempotentHint", "openWorldHint"):
+                                  if key not in ann or not isinstance(ann[key], bool):
+                                      errors.append(f"webmcp.json: {label}.annotations.{key} must be a boolean")
+
+          # 2. Walidacja bloków JSON-LD i WebMCP JSON w *.html
+          data_types = {"application/ld+json", "application/webmcp+json"}
+          json_blocks = 0
+
+          class DataScriptParser(HTMLParser):
+              def __init__(self, rel):
+                  super().__init__(convert_charrefs=True)
+                  self.rel = rel
+                  self.in_type = None
+                  self.script_line = 0
+                  self.buf = []
+                  self.blocks = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attr_map = {k.lower(): ("" if v is None else v) for k, v in attrs}
+                  stype = attr_map.get("type", "").strip().lower()
+                  src = attr_map.get("src", "").strip()
+                  if stype not in data_types:
+                      return
+                  line = self.getpos()[0]
+                  if src:
+                      self.blocks += 1
+                      if src.startswith("/") and not src.startswith("//"):
+                          local_path = root / src.lstrip("/").split("?", 1)[0].split("#", 1)[0]
+                          if not local_path.is_file():
+                              errors.append(f"{self.rel}:{line} missing local {stype} file '{src}'")
+                          else:
+                              try:
+                                  json.loads(local_path.read_text(encoding="utf-8"))
+                              except json.JSONDecodeError as exc:
+                                  errors.append(f"{self.rel}:{line} invalid JSON in {src}: {exc}")
+                  else:
+                      self.in_type = stype
+                      self.script_line = line
+                      self.buf = []
+
+              def handle_data(self, data):
+                  if self.in_type:
+                      self.buf.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_type:
+                      self.blocks += 1
+                      body = "".join(self.buf).strip()
+                      if not body:
+                          errors.append(f"{self.rel}:{self.script_line} empty {self.in_type} block")
+                      else:
+                          try:
+                              json.loads(body)
+                          except json.JSONDecodeError as exc:
+                              errors.append(f"{self.rel}:{self.script_line} invalid JSON in {self.in_type}: {exc}")
+                      self.in_type = None
+                      self.buf = []
+
+          html_files = [p for p in sorted(root.rglob("*.html")) if ".git" not in p.parts]
+          for p in html_files:
+              rel = p.relative_to(root).as_posix()
+              parser = DataScriptParser(rel)
+              parser.feed(p.read_text(encoding="utf-8", errors="replace"))
+              parser.close()
+              json_blocks += parser.blocks
+
+          # 3. Walidacja spójności sitemap.xml
+          sitemap_path = root / "sitemap.xml"
+          sitemap_urls = 0
+          if not sitemap_path.is_file():
+              errors.append("sitemap.xml: missing file")
+          else:
+              try:
+                  tree = ET.parse(sitemap_path)
+                  xml_root = tree.getroot()
+              except ET.ParseError as exc:
+                  errors.append(f"sitemap.xml: invalid XML: {exc}")
+                  xml_root = None
+              if xml_root is not None:
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  locs = [el.text.strip() for el in xml_root.findall(".//sm:url/sm:loc", ns) if el.text and el.text.strip()]
+                  if not locs:
+                      errors.append("sitemap.xml: no <url><loc> entries found")
+                  for loc in locs:
+                      parsed = urlparse(loc)
+                      if parsed.scheme == "https" and parsed.netloc == "biuroadmin.online":
+                          sitemap_urls += 1
+                          rel_path = parsed.path.lstrip("/")
+                          if not rel_path:
+                              exists = (root / "index.html").is_file()
+                          else:
+                              target = root / rel_path
+                              exists = target.is_file() or (target.is_dir() and (target / "index.html").is_file())
+                          if not exists:
+                              errors.append(f"sitemap.xml: URL does not map to existing file or directory/index.html: {loc}")
+
+          # 4. Istnienie i niepustość llms.txt oraz llms-full.txt
+          llms_files = ("llms.txt", "llms-full.txt")
+          for fname in llms_files:
+              fpath = root / fname
+              if not fpath.is_file():
+                  errors.append(f"{fname}: missing file")
+              elif not fpath.read_text(encoding="utf-8").strip():
+                  errors.append(f"{fname}: file is empty")
+
+          print(
+              f"Checked webmcp_tools={tool_count}, HTML={len(html_files)}, "
+              f"json_script_blocks={json_blocks}, sitemap_urls={sitemap_urls}, "
+              f"llms_files={len(llms_files)}, errors={len(errors)}"
+          )
+          if errors:
+              for e in errors:
+                  print("ERROR:", e, file=sys.stderr)
+              sys.exit(1)
+          PY
