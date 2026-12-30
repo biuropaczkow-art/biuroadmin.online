@@ -1,0 +1,101 @@
+name: CSP Static Script Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  csp-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate zero inline JS and script syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          root = Path(".")
+          allowed_data_types = {"application/ld+json", "application/webmcp+json"}
+          errors = []
+          html_count = 0
+
+          class CspParser(HTMLParser):
+              def __init__(self, rel):
+                  super().__init__(convert_charrefs=True)
+                  self.rel = rel
+                  self.in_script = False
+                  self.script_is_data = False
+                  self.script_has_src = False
+                  self.script_line = 0
+                  self.script_buf = []
+
+              def handle_starttag(self, tag, attrs):
+                  tag_l = tag.lower()
+                  attr_map = {}
+                  for k, v in attrs:
+                      kl = k.lower()
+                      attr_map[kl] = "" if v is None else v
+                      if kl.startswith("on"):
+                          errors.append(f"{self.rel}:{self.getpos()[0]} inline event handler '{k}'")
+                      if kl in {"href", "src", "action", "formaction"} and attr_map[kl].lstrip().lower().startswith("javascript:"):
+                          errors.append(f"{self.rel}:{self.getpos()[0]} javascript: URL in '{k}'")
+                  if tag_l == "script":
+                      stype = attr_map.get("type", "").strip().lower()
+                      src = attr_map.get("src", "").strip()
+                      self.in_script = True
+                      self.script_is_data = stype in allowed_data_types
+                      self.script_has_src = bool(src)
+                      self.script_line = self.getpos()[0]
+                      self.script_buf = []
+                      if src and src.startswith("/") and not src.startswith("//"):
+                          local_path = root / src.lstrip("/").split("?", 1)[0].split("#", 1)[0]
+                          if not local_path.is_file():
+                              errors.append(f"{self.rel}:{self.script_line} missing local script '{src}'")
+
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.script_buf.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_script:
+                      body = "".join(self.script_buf).strip()
+                      if not self.script_is_data and not self.script_has_src and body:
+                          errors.append(f"{self.rel}:{self.script_line} executable inline <script> ({len(body)} chars)")
+                      self.in_script = False
+                      self.script_is_data = False
+                      self.script_has_src = False
+                      self.script_buf = []
+
+          for p in sorted(root.rglob("*.html")):
+              if ".git" in p.parts:
+                  continue
+              html_count += 1
+              rel = p.relative_to(root).as_posix()
+              parser = CspParser(rel)
+              parser.feed(p.read_text(encoding="utf-8", errors="replace"))
+              parser.close()
+
+          js_files = sorted(
+              p.relative_to(root).as_posix()
+              for p in root.rglob("*.js")
+              if ".git" not in p.parts
+          )
+          for js in js_files:
+              res = subprocess.run(["node", "--check", js], capture_output=True, text=True)
+              if res.returncode != 0:
+                  errors.append(f"{js}: node --check failed:\n{res.stderr.strip()}")
+
+          print(f"Checked HTML={html_count}, JS={len(js_files)}, errors={len(errors)}")
+          if errors:
+              for e in errors:
+                  print("ERROR:", e, file=sys.stderr)
+              sys.exit(1)
+          PY
