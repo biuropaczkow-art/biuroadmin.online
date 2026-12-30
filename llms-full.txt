@@ -74,6 +74,8 @@
   - Moduł weryfikacji kontrahentów: integracja z API Białej Listy Podatników VAT (KAS) oraz bazy REGON / GUS bez konieczności przepisywania danych.
   - Podgląd bieżących zobowiązań podatkowych (VAT, CIT, PIT) oraz składek ZUS.
   - Zakładka KSeF: bezpośredni podgląd synchronizacji faktur, walidator FA(3) i archiwum UPO.
+- **Pocket (interaktywne mini-aplikacje / gizmos):** `https://madewithpocket.com/biuro`
+  - Oficjalny profil marki `@biuro` prezentujący interaktywne narzędzia edukacyjne (KSeF, ZUS, e-Doręczenia, kalkulacje podatkowe) spójne z ekosystemem `biuroadmin.online`.
 
 ---
 

@@ -23,6 +23,7 @@
 - [Strefa Klienta (Portal)](https://portal.biuroadmin.online/): Dedykowany, bezpieczny panel klienta do przekazywania dokumentów, podglądu składek ZUS, podatków, terminów oraz integracji KSeF i monitoringu e-Doręczeń.
 - [Strona Główna Biura](https://biuroadmin.online/): Oficjalna strona internetowa, informacje o biurze i blog ekspercki.
 - [Walidator i Weryfikacja Kontrahenta](https://portal.biuroadmin.online/): Bezpośrednia weryfikacja podmiotów w bazie REGON/GUS oraz na Białej Liście Podatników VAT (KAS).
+- [Pocket — interaktywne narzędzia (@biuro)](https://madewithpocket.com/biuro): Oficjalny profil marki w serwisie Pocket (interaktywne mini-aplikacje i narzędzia edukacyjne dla przedsiębiorców).
 
 ## Baza wiedzy i artykuły eksperckie
 - [Kalendarz przedsiębiorcy 2027: terminy podatków, ZUS i deklaracji](https://biuroadmin.online/kalendarz-terminow-2027/): Miesięczne i roczne terminy ZUS, PIT, CIT, VAT/JPK, PIT-11, Mały ZUS Plus i składki zdrowotnej na 2027 r. z przesunięciami weekendowymi.
